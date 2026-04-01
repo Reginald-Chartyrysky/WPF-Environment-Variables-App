@@ -1,0 +1,163 @@
+﻿<Window x:Class="SmsTest2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SmsTest2"
+        mc:Ignorable="d"
+        Height="450" Width="800"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Window.DataContext>
+        <local:MainViewModel/>
+    </Window.DataContext>
+    
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </Window.Resources>
+
+    <Border Background="White" CornerRadius="35">
+        
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Height="50" Grid.Row="0" MouseLeftButtonDown="DragBar_MouseLeftButtonDown" Background="Transparent">
+                <TextBlock Text="Тестовое WPF-приложение для SmartMealService" 
+                           Margin="25 0 0 0" VerticalAlignment="Center"
+                           FontSize="16"
+                           FontWeight="Bold"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Width="50" Background="Transparent" BorderThickness="0"
+                            Click="Minimize_Button_Click">
+                        <Button.Content>
+                            <TextBlock Text="_" FontSize="16" FontWeight="ExtraBold"/>
+                        </Button.Content>
+                    </Button>
+                    <Button Width="50" Background="White" BorderThickness="0"
+                            Click="Close_Button_Click">
+                        <Button.Content>
+                            <TextBlock Text="X" FontSize="16" FontWeight="ExtraBold"/>
+                        </Button.Content>
+
+                        <Button.OpacityMask>
+                            <DrawingBrush>
+                            <DrawingBrush.Drawing>
+                                    <GeometryDrawing Brush="White">
+                                        <GeometryDrawing.Geometry>
+                                            <CombinedGeometry>
+                                                <CombinedGeometry.Geometry1>
+                                                    <CombinedGeometry>
+                                                        <CombinedGeometry.Geometry1>
+                                                            <EllipseGeometry RadiusX="5" RadiusY="5" Center="5,5"/>
+                                                        </CombinedGeometry.Geometry1>
+                                                        <CombinedGeometry.Geometry2>
+                                                            <RectangleGeometry Rect="0 5 10 5"/>
+                                                        </CombinedGeometry.Geometry2>
+                                                    </CombinedGeometry>
+                                                </CombinedGeometry.Geometry1>
+                                                <CombinedGeometry.Geometry2>
+                                                    <RectangleGeometry Rect="0 0 5 5"/>
+                                                </CombinedGeometry.Geometry2>
+                                            </CombinedGeometry>
+                                        </GeometryDrawing.Geometry>
+                                    </GeometryDrawing>
+                            </DrawingBrush.Drawing>
+                            </DrawingBrush>
+                        </Button.OpacityMask>
+                    </Button>
+                </StackPanel>
+                
+            </Grid>
+            
+            <Grid Grid.Row="1" Margin="25 0 25 25">
+                <Border x:Name="MaskBorder" CornerRadius="35" Margin="15" Background="White"/>
+                <Border BorderThickness="2" BorderBrush="Black" CornerRadius="35">
+                    <DataGrid GridLinesVisibility="None"
+                    CanUserResizeColumns="False"
+                    CanUserResizeRows="False"
+                    BorderBrush="Transparent"
+                    Background="Transparent" 
+                    AutoGenerateColumns="False" 
+                    CanUserAddRows="True" 
+                    CanUserDeleteRows="False" 
+                    ItemsSource="{Binding EnvironmentVariables}">
+
+                        <DataGrid.RowHeaderStyle>
+                            <Style TargetType="{x:Type DataGridRowHeader}">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="BorderBrush" Value="Black"/>
+                                <Setter Property="BorderThickness" Value="0 0 0 1"/>
+                                <Setter Property="MinHeight" Value="25"/>
+                                <Setter Property="MinWidth" Value="50"/>
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <Button 
+                                                Visibility="{Binding DataContext.IsLast, Converter={StaticResource BooleanToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}}}"
+                                                MinWidth="50"
+                                                MinHeight="25"
+                                                Background="Transparent"
+                                                BorderBrush="Transparent"
+                                                Content="▶"
+                                                Command="{Binding DataContext.AddVariableCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}">
+                                            </Button>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                <Setter Property="MinWidth" Value="50"/>
+                            </Style>
+                        </DataGrid.RowHeaderStyle>
+
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="{x:Type DataGridColumnHeader}">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="BorderBrush" Value="Black"/>
+                                <Setter Property="BorderThickness" Value="1 0 0 1"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                <Setter Property="MinWidth" Value="50"/>
+                                <Setter Property="Padding" Value="5 0"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
+                        <DataGrid.CellStyle>
+                            <Style TargetType="{x:Type DataGridCell}">
+                                <Setter Property="BorderThickness" Value="1 0 0 1"/>
+                                <Setter Property="BorderBrush" Value="Black"/>
+                            </Style>
+
+                        </DataGrid.CellStyle>
+
+                        <DataGrid.Resources>
+                            <Style x:Key="CellTextStyle" TargetType="{x:Type TextBlock}">
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="HorizontalAlignment" Value="Left"/>
+                                <Setter Property="Margin" Value="5 0 0 0"/>
+                            </Style>
+                        </DataGrid.Resources>
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Поле" Binding="{Binding Name}" MinWidth="50" Width="*" ElementStyle="{StaticResource ResourceKey=CellTextStyle}" />
+                            <DataGridTextColumn Header="Значение" Binding="{Binding Value}" MinWidth="50" Width="*" ElementStyle="{StaticResource ResourceKey=CellTextStyle}"/>
+                            <DataGridTextColumn Header="Комментарий" Binding="{Binding Comment}" MinWidth="50" Width="1.5*" ElementStyle="{StaticResource ResourceKey=CellTextStyle}"/>
+                        </DataGrid.Columns>
+
+                        <DataGrid.OpacityMask>
+                            <VisualBrush Visual="{Binding ElementName=MaskBorder}" />
+                        </DataGrid.OpacityMask>
+                    </DataGrid>
+                </Border>
+            </Grid>
+            
+        </Grid>
+        
+    </Border>
+
+</Window>
